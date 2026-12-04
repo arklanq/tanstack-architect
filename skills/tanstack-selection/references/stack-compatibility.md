@@ -27,6 +27,7 @@ If the stack is not listed, apply the same test: does the framework own routing,
 
 Framework support applies in every row, even when a row does not repeat it:
 
+- Oracles has no framework adapter and runs only in tests, so no row rejects it.
 - Redact is React only.
 - Outside React, Markdown and Highlight offer only their framework-neutral output, such as HTML.
 - `@tanstack/vue-router` and `@tanstack/vue-start` are on npm, but TanStack's metadata lists Router and Start only for React and Solid. Treat them as unsupported until the metadata lists Vue.
@@ -48,6 +49,8 @@ A working library blocks its TanStack equivalent. Do not suggest replacing it, a
 | Rate control | Pacer | lodash `debounce` or `throttle`, when they meet the need |
 | Markdown | Markdown | react-markdown, remark, MDX |
 | Highlighting | Highlight | Shiki, Prism, highlight.js |
+
+Oracles is not blocked by an existing test setup such as Vitest, Jest, or fast-check. It runs next to those tests. Do not suggest removing them.
 
 Older versions of a TanStack library are not a conflict. Note the upgrade path instead of adding a second copy.
 

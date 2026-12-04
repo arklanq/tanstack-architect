@@ -1,6 +1,6 @@
 # TanStack libraries by requirement
 
-Maturity notes were checked on 2026-11-05. Verify them against current data before answering.
+Maturity notes were checked on 2026-12-04. Verify them against current data before answering.
 
 ## Application foundation
 
@@ -53,6 +53,7 @@ Add these only as support for libraries already chosen. They do not answer produ
 | **Devtools** | A shared panel for TanStack devtools and custom ones. | Alpha. |
 | **CLI** | Scaffolding a new Start app and searching the docs: `tanstack create`, `tanstack search-docs`, `tanstack libraries --json`. | Pre-1.0. |
 | **Intent** | Loading the skills that ship with installed packages. | Pre-1.0. |
+| **Oracles** | Oracle testing for critical logic, such as money, sync, caching, or permissions, where example tests miss edge cases. Runs next to existing tests and ships nothing to the app. Mention it under Next steps when that logic exists, never as a Recommended row. | v0, early preview. |
 | **Config** | Publishing JavaScript packages. Relevant only to library authors. | Pre-1.0. |
 
 ## Pairs that work well
