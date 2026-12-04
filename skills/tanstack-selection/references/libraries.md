@@ -1,6 +1,6 @@
 # TanStack libraries by requirement
 
-Maturity notes were checked on 2026-11-05. Verify them against current data before answering.
+Maturity notes were checked on 2026-12-04. Verify them against current data before answering.
 
 ## Application foundation
 
@@ -44,6 +44,14 @@ All of these are headless or bring little styling, so the app must still provide
 | --- | --- | --- | --- |
 | **AI** | The product needs streaming chat, tool calls, or media generation, with a provider-neutral TypeScript API. | Another AI SDK is in place. Read its comparison pages when the choice is open. | v1 core. The agent harness is experimental. |
 
+## Testing
+
+Oracles checks code, it adds nothing to the shipped app. It has no framework adapter and runs in the test environment, so the UI framework never rejects it.
+
+| Library | Pick when the requirement says | Skip when | Maturity |
+| --- | --- | --- | --- |
+| **Oracles** | Logic must provably keep its intended behavior, such as query results, sync, caching, money, permissions, or state machines, and example tests keep missing edge cases. Also when a review should look for hidden bugs in that logic. It states laws in plain English, generates histories, compares the real code with an independent model, and reports changes that no law catches. | UI-only or simple CRUD code, where example tests are enough. Never as a replacement for existing tests: it works next to them. | v0, early preview. Strongest in JavaScript and TypeScript. |
+
 ## Tooling
 
 Add these only as support for libraries already chosen. They do not answer product requirements.
@@ -62,3 +70,4 @@ Add these only as support for libraries already chosen. They do not answer produ
 - Table with Virtual: large grids.
 - Table with Query: server-side pagination, sorting, and filtering.
 - Virtual with AI and Markdown: long streamed chats.
+- DB with Oracles: TanStack DB reached 1.0 RC with oracle testing, so it is a natural check for live queries and sync logic built on DB.

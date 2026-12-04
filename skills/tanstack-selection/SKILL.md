@@ -1,6 +1,6 @@
 ---
 name: tanstack-selection
-description: Choose which TanStack libraries fit an app, and rule out the ones that conflict with its stack. Use whenever planning or designing the architecture of a web or mobile app or feature in any framework, whatever the starting point: a PRD, a rough idea, or an existing codebase. Also use when asked whether an existing app should adopt TanStack libraries, and when choosing libraries for data fetching, caching, routing, URL state, forms, tables, long lists, charts, keyboard shortcuts, offline or optimistic UI, or AI chat. Use it even if TanStack is not mentioned. Not for API usage of a library that is already chosen.
+description: Choose which TanStack libraries fit an app, and rule out the ones that conflict with its stack. Use whenever planning or designing the architecture of a web or mobile app or feature in any framework, whatever the starting point: a PRD, a rough idea, or an existing codebase. Also use when asked whether an existing app should adopt TanStack libraries, and when choosing libraries for data fetching, caching, routing, URL state, forms, tables, long lists, charts, keyboard shortcuts, offline or optimistic UI, AI chat, or testing that critical logic keeps its intended behavior. Use it even if TanStack is not mentioned. Not for API usage of a library that is already chosen.
 ---
 
 # TanStack selection
@@ -13,7 +13,7 @@ Turn what the user gives you into a short list of TanStack libraries that this a
 
 Always inspect the working directory first, even when the brief reads like a new product. Look for `package.json` of the package being changed (not only the monorepo root), framework config files, and the lockfile. If any of them exists, this is an existing project, and they override anything you would otherwise assume.
 
-Record the UI framework, the meta-framework, and which library already owns each concern: routing, server state, forms, tables, charts, client state, and AI.
+Record the UI framework, the meta-framework, and which library already owns each concern: routing, server state, forms, tables, charts, client state, AI, and testing.
 
 Only when the directory has none of these files is this a new project. Then use the constraints in the brief. If the brief sets no stack, follow "No stack chosen yet" in [references/stack-compatibility.md](references/stack-compatibility.md) and state the choice as an assumption.
 

@@ -21,12 +21,13 @@ The most common mistake is suggesting a library for a concern that the framework
 | Astro | Start, Router | Astro pages. | Use client libraries only inside islands, and only when the island needs them. |
 | Expo, React Native | Start, Router, Virtual, Table UI, Charts, Hotkeys, Markdown, Highlight, Redact | Expo Router or React Navigation, and FlashList or FlatList. | Query, Form, DB, and AI document React Native support. Pacer and Store have no DOM need, so check before use. |
 | Server-rendered backends with templates or Inertia (Rails, Laravel, Django) | Start, Router | Backend routes and Inertia forms. | Add client libraries only for interactive islands. |
-| Backend, CLI, or worker with no UI | Everything with a UI or client role | | Consider only AI (server use) and Markdown or Highlight (HTML output). |
+| Backend, CLI, or worker with no UI | Everything with a UI or client role | | Consider only AI (server use), Markdown or Highlight (HTML output), and Oracles (testing). |
 
 If the stack is not listed, apply the same test: does the framework own routing, data loading, or forms? If so, reject the library for that concern.
 
 Framework support applies in every row, even when a row does not repeat it:
 
+- Oracles has no framework adapter and runs only in tests, so no row rejects it. Its gate is maturity.
 - Redact is React only.
 - Outside React, Markdown and Highlight offer only their framework-neutral output, such as HTML.
 - `@tanstack/vue-router` and `@tanstack/vue-start` are on npm, but TanStack's metadata lists Router and Start only for React and Solid. Treat them as unsupported until the metadata lists Vue.
@@ -48,6 +49,8 @@ A working library blocks its TanStack equivalent. Do not suggest replacing it, a
 | Rate control | Pacer | lodash `debounce` or `throttle`, when they meet the need |
 | Markdown | Markdown | react-markdown, remark, MDX |
 | Highlighting | Highlight | Shiki, Prism, highlight.js |
+
+Oracles is not blocked by an existing test setup such as Vitest, Jest, or fast-check. It runs next to those tests. Do not suggest removing them.
 
 Older versions of a TanStack library are not a conflict. Note the upgrade path instead of adding a second copy.
 

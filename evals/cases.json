@@ -43,5 +43,12 @@
     "prompt": "Review this existing app and tell me which parts are worth moving to TanStack libraries. Do not write code. The app has a customer list with server-side filters, a long signup form, and data fetched in Client Components.",
     "packageJson": { "name": "app", "dependencies": { "next": "16.0.0", "react": "19.0.0", "react-dom": "19.0.0", "swr": "2.0.0", "react-hook-form": "7.0.0" } },
     "forbidden": ["Router", "Start"]
+  },
+  {
+    "id": "backend-oracles",
+    "prompt": "Plan the architecture for this PRD. Do not write code. PRD: a pricing service with no UI that computes invoice totals with discounts, taxes, and currency rounding. Wrong totals have reached customers before, even though unit tests passed, and we want to catch these bugs before release.",
+    "packageJson": { "name": "pricing", "dependencies": { "fastify": "5.0.0" }, "devDependencies": { "vitest": "4.0.0", "typescript": "5.9.0" } },
+    "forbidden": ["Router", "Start", "Query", "Table", "Form", "Virtual"],
+    "required": ["Oracles"]
   }
 ]
